@@ -1607,6 +1607,20 @@
       .contact-cards {
         grid-template-columns: 1fr;
       }
+
+    .project-image-pending {
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--panel-2), var(--panel));
+    }
+
+    .project-image-pending::after {
+      content: 'PROJECT IMAGE';
+      color: var(--faint);
+      font: 11px 'JetBrains Mono', monospace;
+      letter-spacing: .12em;
+    }
     }
 
     .contact-card {
@@ -1738,7 +1752,6 @@
       .scroll-cue,
       .pf-card,
       .work-thumb,
-      #skills,
       #education,
       #github,
       #testimonials,
@@ -1838,7 +1851,20 @@
       .hero-status-pill { display: none; }
       .hero-loc { font-size: 7pt; text-align: left; }
 
-      #about { display: none !important; }
+      #about { display: block !important; padding-bottom: 3mm; }
+      #about .panel-title { margin-bottom: 1mm; }
+      #about .readme { border: 0 !important; padding: 0; }
+      #about .readme-tab, #about .readme-gutter { display: none; }
+      #about .readme-body { display: block; }
+      #about .readme-text { font-size: 8pt; line-height: 1.35; }
+      #about .readme-text p { margin: 0 0 1.5mm; }
+      #skills { display: block !important; padding-bottom: 3mm; }
+      #skills .panel-title { margin-bottom: 1mm; }
+      #skills .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5mm 3mm; }
+      #skills .skill-card { border: 0 !important; border-top: .3mm solid #ccc !important; padding: 1.2mm 0; }
+      #skills .skill-code, #skills .gauge, #skills .gauge-label { display: none !important; }
+      #skills .skill-card h3 { font-size: 8.3pt; margin: 0 0 .5mm; }
+      #skills .skill-card p { font-size: 7.4pt; line-height: 1.25; margin: 0; }
       #log .panel-title { margin-bottom: 1mm; }
       #log .gitlog { padding: 0; }
       #log .gitlog::before, #log .gitlog::after, .commit-dot { display: none !important; }
@@ -1847,8 +1873,8 @@
       #log .commit-meta { display: none; }
       #log .commit-card h3 { font-size: 8.7pt; margin: 0 0 .4mm; }
       #log .commit-card ul { margin: 0; padding: 0; list-style: none; }
-      #log .commit-card li { display: none; font-size: 7.7pt; margin: 0; }
-      #log .commit-card li:first-child { display: block; }
+      #log .commit-card li { display: list-item; font-size: 7.7pt; margin: 0 0 .3mm; }
+      #log .commit:nth-child(n+4) .commit-card li:nth-child(n+3) { display: none; }
       #log .commit-card li::before { content: '• '; position: static; color: #777; }
       #work { padding-top: 1mm; }
       #work .panel-title { margin-bottom: 1mm; }
@@ -1868,24 +1894,20 @@
       #contact .contact-value { font-size: 7.5pt; }
       .hero::after { content: 'مهارت‌ها: Python · Django · Flask · REST API · PostgreSQL · MongoDB · Docker · Nginx · YOLO · Transformer · Whisper · LLM'; display: block; margin-top: 2mm; font-size: 7.8pt; }
 
-      .skills-grid { display: none; }
-
       .skill-card {
-        padding: 12px 14px;
+        padding: 1.2mm 0;
       }
 
       .skill-card p {
-        font-size: 9.5pt;
-        margin-bottom: 8px;
+        font-size: 7.4pt;
+        margin-bottom: 0;
       }
 
       .gauge {
         display: none;
       }
 
-      .gauge-label {
-        font-size: 8pt;
-      }
+      .gauge-label { display: none; }
 
       .gitlog { padding-right: 0; }
 
@@ -2296,9 +2318,7 @@
               <p>پلتفرمی که خدمات پردازش متن، صوت، تصویر و ویدیو را با اتصال به مدل‌های OpenAI، Anthropic و ElevenLabs
                 در یک بستر واحد ارائه می‌دهد. این سامانه شامل محاسبهٔ هزینه بر اساس مصرف توکن، مدیریت کاربران و
                 گزارش‌گیری پیشرفته است.</p>
-              <div class="work-tags">
-                <span>OpenAI</span><span>Anthropic</span><span>ElevenLabs</span><span>MongoDB</span>
-              </div>
+                <div class="work-tags"><span>Flask</span><span>OpenRouter API</span><span>MongoDB</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
               <a class="work-link" href="https://loovi.ai" target="_blank" rel="noopener">loovi.ai ↗</a>
             </div>
           </div>
@@ -2317,7 +2337,8 @@
                 یکپارچه‌سازی با مدل‌های هوش مصنوعی سفارشی، مدیریت پنل‌های سرویس، استقرار روی سرور لینوکسی و اتصال دو
                 دامنهٔ مستقل بود. همکاری نزدیک با متخصص هوش مصنوعی و هدایت یک توسعه‌دهنده از دیگر مسئولیت‌های این پروژه
                 بوده است.</p>
-              <div class="work-tags"><span>Django</span><span>AI Integration</span><span>DevOps</span></div>
+              <div class="work-tags"><span>Django</span><span>Python</span><span>SQL</span><span>OpenAI API</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Messaging</span></div>
+              <a class="work-link" href="https://ariuos.ir/" target="_blank" rel="noopener">ariuos.ir ↗</a>
             </div>
           </div>
         </div>
@@ -2341,9 +2362,7 @@
                 انجام می‌دهد. وجوه پرداختی پس از کسر سهم سامانه، به حساب فروشنده منتقل می‌شود. امکانات اصلی شامل
                 اکسپلورر
                 محصولات، داشبورد جداگانهٔ خریدار و فروشنده و سامانهٔ پیگیری سفارش است.</p>
-              <div class="work-tags"><span>Instagram</span><span>E-commerce</span><span>Payment
-                  Routing</span><span>Order
-                  Tracking</span></div>
+              <div class="work-tags"><span>Django</span><span>Python</span><span>SQLite</span><span>AI Data Extraction</span><span>Instagram</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
             </div>
           </div>
         </div>
@@ -2359,7 +2378,7 @@
             <p>پیشنهاد کتاب بر پایهٔ پردازش زبان طبیعی با پایگاه‌داده‌ای جامع از کتاب‌های پرطرفدار و مهندسی پرامپت
               پیشرفته
               برای شخصی‌سازی نتایج. مناسب برای وب‌سایت‌های فروش کتاب و کتابخانه‌های دیجیتال.</p>
-            <div class="work-tags"><span>NLP</span><span>Prompt Engineering</span></div>
+            <div class="work-tags"><span>Python</span><span>Flask</span><span>OpenRouter API</span><span>Book Dataset</span><span>PDF Conversion</span><span>NLP</span></div>
           </div>
         </div>
 
@@ -2373,7 +2392,7 @@
             <p>استخراج زیرنویس دقیق از زبان‌ها و لهجه‌های مختلف با مدل Whisper و ترجمهٔ فوری به بیش از ۱۰۰ زبان، همراه
               با
               ویرایشگر زمان‌بندی و استایل. مناسب برای تولیدکنندگان محتوا و پلتفرم‌های آموزشی.</p>
-            <div class="work-tags"><span>Whisper</span><span>STT</span></div>
+            <div class="work-tags"><span>Python</span><span>Whisper</span><span>Speech-to-Text</span><span>Audio Processing</span><span>Subtitle Timing</span></div>
           </div>
         </div>
 
@@ -2386,7 +2405,7 @@
             <h3>AI Talk | گفتار به گفتار در زمان واقعی</h3>
             <p>مکالمهٔ طبیعی و کم‌تأخیر میان زبان‌های مختلف با ترکیب Streaming در مسیر STT → LLM → TTS. کاربرد در
               مشاوره‌های آنلاین و مترجم‌های هوشمند.</p>
-            <div class="work-tags"><span>Streaming</span><span>LLM</span><span>TTS</span></div>
+            <div class="work-tags"><span>Flask</span><span>OpenRouter API</span><span>MongoDB</span><span>STT</span><span>LLM</span><span>TTS</span></div>
           </div>
         </div>
 
@@ -2399,7 +2418,7 @@
             <h3>Coin Tracker | پایش و پیش‌بینی قیمت ارزهای دیجیتال</h3>
             <p>نمایش لحظه‌ای بازار با داده‌های CoinGecko، Binance و Coinglass، به همراه مدل پیش‌بینی مبتنی بر LSTM و
               Transformer برای قیمت بیت‌کوین. ابزاری برای معامله‌گران و تحلیل‌گران بازار.</p>
-            <div class="work-tags"><span>LSTM</span><span>MySQL</span></div>
+            <div class="work-tags"><span>Flask</span><span>Python</span><span>MongoDB</span><span>CoinGecko API</span><span>Binance API</span><span>LSTM</span><span>Transformer</span></div>
           </div>
         </div>
 
@@ -2412,7 +2431,7 @@
             <h3>AI Web Design | تولید وب‌سایت با هوش مصنوعی</h3>
             <p>تولید کد HTML، CSS و JavaScript از روی توصیف متنی، با پیش‌نمایش لحظه‌ای و امکان اصلاح از طریق گفت‌وگو.
               کاهش چشمگیر زمان طراحی رابط کاربری.</p>
-            <div class="work-tags"><span>Code Generation</span><span>LLM</span></div>
+            <div class="work-tags"><span>Flask</span><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>AI Code Generation</span></div>
           </div>
         </div>
 
@@ -2426,7 +2445,7 @@
             <p>وب‌سایتی جامع برای معرفی و عرضهٔ استارتاپ‌ها، پلتفرم‌ها و محصولات دیجیتال. طراحی پایگاه‌داده، توسعه با
               Django، پیکربندی سرور و اتصال دامنه بر عهدهٔ من بوده است. قابلیت‌های اصلی شامل ثبت آگهی، جستجوی پیشرفته و
               سامانهٔ پیام‌رسانی داخلی است.</p>
-            <div class="work-tags"><span>Django</span><span>PostgreSQL</span><span>Bootstrap</span></div>
+            <div class="work-tags"><span>Django</span><span>Python</span><span>PostgreSQL</span><span>Bootstrap</span><span>Messaging</span></div>
           </div>
         </div>
 
@@ -2441,7 +2460,19 @@
               کنند و خریداران، پیشنهادها را بررسی و معامله را انجام دهند. این پروژه به‌صورت کامل و از ابتدا تا انتها در
               قالب فول‌استک توسعه داده شده است؛ شامل طراحی معماری، پیاده‌سازی بک‌اند و رابط کاربری، مدیریت آگهی‌ها و
               مسیر کامل ثبت، جستجو و فروش.</p>
-            <div class="work-tags"><span>Full-Stack</span><span>Marketplace</span><span>Listings</span></div>
+            <div class="work-tags"><span>Flask</span><span>Python</span><span>MySQL</span><span>Full-Stack</span><span>Marketplace</span></div>
+          </div>
+        </div>
+
+        <div class="work-card bracket">
+          <div class="work-thumb project-image-pending" aria-label="تصویر پروژه به‌زودی اضافه می‌شود">
+            <div class="scanline"></div>
+          </div>
+          <div class="work-body">
+            <div class="work-index mono">CASE.11</div>
+            <h3>دستیار هوشمند مدیریت سیستم</h3>
+            <p>اپلیکیشن ایجنت هوشمند با دسترسی به سیستم و توانایی اجرای مستقل وظایف، با تجربه‌ای مشابه دستیارهای کدنویسی و اپ‌های عامل‌محور.</p>
+            <div class="work-tags"><span>Flask</span><span>Python</span><span>AI Agent</span><span>System Automation</span><span>Desktop App</span></div>
           </div>
         </div>
 
