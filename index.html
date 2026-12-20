@@ -1466,14 +1466,14 @@
 
     /* ================= GITHUB (screenshot slider) ================= */
     .gh-panel {
-      padding: 28px;
+      padding: 20px 22px;
     }
 
     .gh-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 22px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
       gap: 12px;
     }
@@ -1493,15 +1493,13 @@
 
     .slider {
       position: relative;
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
       overflow: hidden;
-      background: var(--panel-2);
+      background: transparent;
     }
 
     .slider-track {
       position: relative;
-      aspect-ratio: 16 / 7;
+      aspect-ratio: 4.65 / 1;
     }
 
     .slide {
@@ -1521,13 +1519,13 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: var(--panel-2);
+      background: transparent;
     }
 
     .slider-year {
       position: absolute;
-      top: 12px;
-      left: 14px;
+      top: 8px;
+      left: 8px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       color: var(--on-signal);
@@ -1542,8 +1540,8 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--panel);
@@ -1563,18 +1561,18 @@
     }
 
     .slider-btn.prev {
-      right: 12px;
+      right: 8px;
     }
 
     .slider-btn.next {
-      left: 12px;
+      left: 8px;
     }
 
     .slider-dots {
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 10px;
     }
 
     .slider-dots button {
@@ -1593,7 +1591,7 @@
     }
 
     .gh-note {
-      margin-top: 16px;
+      margin-top: 10px;
       font-size: 13px;
       color: var(--faint);
     }
@@ -1695,7 +1693,7 @@
     @media print {
       @page {
         size: A4;
-        margin: 14mm 12mm;
+        margin: 9mm 11mm;
       }
 
       :root,
@@ -1722,10 +1720,13 @@
       body {
         background: #ffffff !important;
         color: #14161a !important;
-        font-size: 11pt;
-        line-height: 1.6;
+        font-size: 8.4pt;
+        line-height: 1.25;
         overflow: visible;
       }
+
+      html, body, .main { height: auto !important; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 
       .grid-overlay,
       .cursor-dot,
@@ -1737,9 +1738,10 @@
       .scroll-cue,
       .pf-card,
       .work-thumb,
-      .gh-panel,
-      .slider,
-      .gh-note,
+      #skills,
+      #education,
+      #github,
+      #testimonials,
       footer,
       .hero-side,
       .stack-strip,
@@ -1765,29 +1767,26 @@
 
       section {
         border-top: none !important;
-        padding: 0 0 8mm;
-        page-break-inside: auto;
+        padding: 0 0 2mm;
+        margin: 0 !important;
+        page-break-inside: avoid;
       }
 
-      section+section {
-        margin-top: 4mm;
-      }
+      .main > .wrap { max-width: 100%; }
 
       .panel-tag {
         border: none;
         padding: 0;
-        margin-bottom: 4px;
-        font-size: 9pt;
+        display: none !important;
       }
 
       .panel-title {
-        font-size: 18pt;
-        margin-bottom: 6px;
+        font-size: 12pt;
+        margin: 0 0 2mm;
       }
 
       .panel-lede {
-        font-size: 10.5pt;
-        margin-bottom: 14px;
+        display: none;
       }
 
       .bracket,
@@ -1808,13 +1807,11 @@
         display: none;
       }
 
-      .hero {
-        padding-top: 0;
-      }
+      .hero { padding: 0 0 2mm; }
 
       .hero h1 {
-        font-size: 22pt;
-        margin-bottom: 10px;
+        font-size: 17pt;
+        margin: 0 0 1.5mm;
       }
 
       .hero h1 .word {
@@ -1824,22 +1821,54 @@
       }
 
       .hero p.lede {
-        font-size: 11pt;
-        margin-bottom: 10px;
+        font-size: 8.6pt;
+        margin: 0;
       }
 
       .hero-top {
-        margin-bottom: 14px;
+        display: none;
       }
 
       .hero-grid {
         display: block;
       }
 
-      .skills-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
+      .hero p.lede { display: block !important; }
+      .hero-top { display: block !important; margin: 0 0 1mm; }
+      .hero-status-pill { display: none; }
+      .hero-loc { font-size: 7pt; text-align: left; }
+
+      #about { display: none !important; }
+      #log .panel-title { margin-bottom: 1mm; }
+      #log .gitlog { padding: 0; }
+      #log .gitlog::before, #log .gitlog::after, .commit-dot { display: none !important; }
+      #log .commit { padding: 0 0 1mm; }
+      #log .commit-card { padding: 1.2mm 2mm; border: 0 !important; border-bottom: .2mm solid #ddd !important; }
+      #log .commit-meta { display: none; }
+      #log .commit-card h3 { font-size: 8.7pt; margin: 0 0 .4mm; }
+      #log .commit-card ul { margin: 0; padding: 0; list-style: none; }
+      #log .commit-card li { display: none; font-size: 7.7pt; margin: 0; }
+      #log .commit-card li:first-child { display: block; }
+      #log .commit-card li::before { content: '• '; position: static; color: #777; }
+      #work { padding-top: 1mm; }
+      #work .panel-title { margin-bottom: 1mm; }
+      #work .panel-lede, #work .work-thumb, #work .work-tags, #work .work-link { display: none !important; }
+      #work .work-grid { display: block; }
+      #work .work-card { border: 0 !important; padding: 0 0 .7mm; margin: 0; }
+      #work .work-inner { display: block; }
+      #work .work-body { padding: 0; }
+      #work .work-index { display: none; }
+      #work .work-body h3 { display: inline; font-size: 7.8pt; margin: 0; }
+      #work .work-body p { display: none; }
+      #contact { padding-top: 1mm; }
+      #contact .panel-title, #contact .panel-lede, .contact-icon, .contact-card .go { display: none !important; }
+      #contact .contact-cards { display: flex; gap: 5mm; }
+      #contact .contact-card { border: 0 !important; padding: 0; display: flex; gap: 1mm; }
+      #contact .contact-label { font-size: 7pt; }
+      #contact .contact-value { font-size: 7.5pt; }
+      .hero::after { content: 'مهارت‌ها: Python · Django · Flask · REST API · PostgreSQL · MongoDB · Docker · Nginx · YOLO · Transformer · Whisper · LLM'; display: block; margin-top: 2mm; font-size: 7.8pt; }
+
+      .skills-grid { display: none; }
 
       .skill-card {
         padding: 12px 14px;
@@ -1858,95 +1887,38 @@
         font-size: 8pt;
       }
 
-      .gitlog {
-        padding-right: 16px;
-      }
+      .gitlog { padding-right: 0; }
 
       .gitlog::before,
       .gitlog::after {
         display: none;
       }
 
-      .commit {
-        padding-bottom: 10px;
-      }
+      .commit { padding-bottom: 1mm; }
 
       .commit-dot {
         display: none;
       }
 
-      .commit-card {
-        padding: 10px 12px;
-      }
+      .commit-card { padding: 1mm 2mm; }
 
       .commit-card h3 {
-        font-size: 11pt;
-        margin-bottom: 6px;
+        font-size: 8.7pt;
+        margin-bottom: .4mm;
       }
 
-      .commit-card li {
-        font-size: 9.5pt;
-        margin-bottom: 4px;
-      }
+      #log .commit-card li { font-size: 7.7pt; margin-bottom: 0; }
 
-      .work-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
+      .work-grid { display: block; }
 
-      .work-card.featured {
-        grid-column: 1 / -1;
-      }
+      #work .work-card.featured { grid-column: auto; }
+      #work .work-body, #work .work-card.featured .work-body { padding: 0; }
+      #work .work-body h3 { font-size: 7.8pt; margin: 0; }
+      #work .work-body p, #work .work-index, #work .work-tags, #work .work-link { display: none !important; }
+      #contact .contact-cards { grid-template-columns: none; gap: 5mm; }
+      #contact .contact-card { padding: 0; gap: 1mm; }
 
-      .work-card.featured .work-inner {
-        display: block;
-      }
-
-      .work-body {
-        padding: 12px 14px;
-      }
-
-      .work-body h3 {
-        font-size: 11pt;
-        margin-bottom: 6px;
-      }
-
-      .work-card.featured .work-body {
-        padding: 12px 14px;
-      }
-
-      .work-body p {
-        font-size: 9.5pt;
-        margin-bottom: 8px;
-      }
-
-      .work-index {
-        margin-bottom: 4px;
-        font-size: 8pt;
-      }
-
-      .work-tags span {
-        font-size: 8pt;
-      }
-
-      .work-link {
-        font-size: 9pt;
-        margin-top: 6px;
-      }
-
-      .contact-cards {
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 10px;
-      }
-
-      .contact-card {
-        padding: 12px;
-        gap: 6px;
-      }
-
-      .contact-icon {
-        display: none;
-      }
+      #contact .contact-icon { display: none; }
 
       .contact-card .go {
         display: none;
