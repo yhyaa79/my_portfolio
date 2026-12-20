@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>یحیی اسلامی | مهندس بک‌اند و هوش مصنوعی</title>
+  <title>یحیی اسلامی | توسعه‌دهندهٔ خودآموختهٔ نرم‌افزار و هوش مصنوعی</title>
   <meta name="description"
     content="یحیی اسلامی، توسعه‌دهندهٔ فول‌استک با تمرکز بر بک‌اند و هوش مصنوعی. طراحی خط‌لوله‌های بینایی کامپیوتر، پردازش گفتار و یکپارچه‌سازی APIهای هوش مصنوعی.">
 
@@ -1838,6 +1838,9 @@
         margin: 0;
       }
 
+      body, body * { font-family: 'Vazirmatn', sans-serif !important; }
+      body { font-size: 9pt !important; line-height: 1.35 !important; }
+
       .hero-top {
         display: none;
       }
@@ -1851,30 +1854,30 @@
       .hero-status-pill { display: none; }
       .hero-loc { font-size: 7pt; text-align: left; }
 
-      #about { display: block !important; padding-bottom: 3mm; }
+      #about { display: block !important; padding-bottom: 2mm; }
       #about .panel-title { margin-bottom: 1mm; }
       #about .readme { border: 0 !important; padding: 0; }
       #about .readme-tab, #about .readme-gutter { display: none; }
       #about .readme-body { display: block; }
-      #about .readme-text { font-size: 8pt; line-height: 1.35; }
-      #about .readme-text p { margin: 0 0 1.5mm; }
+      #about .readme-text { font-size: 9pt; line-height: 1.4; }
+      #about .readme-text p { margin: 0 0 1mm; }
       #skills { display: block !important; padding-bottom: 3mm; }
       #skills .panel-title { margin-bottom: 1mm; }
       #skills .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5mm 3mm; }
       #skills .skill-card { border: 0 !important; border-top: .3mm solid #ccc !important; padding: 1.2mm 0; }
       #skills .skill-code, #skills .gauge, #skills .gauge-label { display: none !important; }
-      #skills .skill-card h3 { font-size: 8.3pt; margin: 0 0 .5mm; }
-      #skills .skill-card p { font-size: 7.4pt; line-height: 1.25; margin: 0; }
+      #skills .skill-card h3 { font-size: 9pt; margin: 0 0 .5mm; }
+      #skills .skill-card p { font-size: 8pt; line-height: 1.3; margin: 0; }
       #log .panel-title { margin-bottom: 1mm; }
       #log .gitlog { padding: 0; }
       #log .gitlog::before, #log .gitlog::after, .commit-dot { display: none !important; }
       #log .commit { padding: 0 0 1mm; }
       #log .commit-card { padding: 1.2mm 2mm; border: 0 !important; border-bottom: .2mm solid #ddd !important; }
       #log .commit-meta { display: none; }
-      #log .commit-card h3 { font-size: 8.7pt; margin: 0 0 .4mm; }
+      #log .commit-card h3 { font-size: 9pt; margin: 0 0 .5mm; }
       #log .commit-card ul { margin: 0; padding: 0; list-style: none; }
-      #log .commit-card li { display: list-item; font-size: 7.7pt; margin: 0 0 .3mm; }
-      #log .commit:nth-child(n+4) .commit-card li:nth-child(n+3) { display: none; }
+      #log .commit-card li { display: list-item; font-size: 8pt; margin: 0 0 .5mm; }
+      #log .commit-card li:nth-child(n+3) { display: none; }
       #log .commit-card li::before { content: '• '; position: static; color: #777; }
       #work { padding-top: 1mm; }
       #work .panel-title { margin-bottom: 1mm; }
@@ -1884,15 +1887,17 @@
       #work .work-inner { display: block; }
       #work .work-body { padding: 0; }
       #work .work-index { display: none; }
-      #work .work-body h3 { display: inline; font-size: 7.8pt; margin: 0; }
-      #work .work-body p { display: none; }
+      #work .work-body h3 { display: inline; font-size: 8.4pt; margin: 0; }
+      #work .work-body p { display: inline; font-size: 8pt; margin: 0; }
+      #work .work-card:nth-child(n+7) { display: none; }
       #contact { padding-top: 1mm; }
       #contact .panel-title, #contact .panel-lede, .contact-icon, .contact-card .go { display: none !important; }
       #contact .contact-cards { display: flex; gap: 5mm; }
       #contact .contact-card { border: 0 !important; padding: 0; display: flex; gap: 1mm; }
       #contact .contact-label { font-size: 7pt; }
-      #contact .contact-value { font-size: 7.5pt; }
-      .hero::after { content: 'مهارت‌ها: Python · Django · Flask · REST API · PostgreSQL · MongoDB · Docker · Nginx · YOLO · Transformer · Whisper · LLM'; display: block; margin-top: 2mm; font-size: 7.8pt; }
+      #contact .contact-value { font-size: 8pt; }
+      #contact::before { content: 'تحصیلات: کاردانی برق'; display: block; font-size: 8.5pt; margin-bottom: 1mm; }
+      .hero::after { content: 'مهارت‌ها: Python · Django · Flask · REST API · PostgreSQL · MongoDB · Docker · Nginx · YOLO · Transformer · Whisper · LLM'; display: block; margin-top: 2mm; font-size: 8.5pt; }
 
       .skill-card {
         padding: 1.2mm 0;
@@ -1936,7 +1941,7 @@
       #work .work-card.featured { grid-column: auto; }
       #work .work-body, #work .work-card.featured .work-body { padding: 0; }
       #work .work-body h3 { font-size: 7.8pt; margin: 0; }
-      #work .work-body p, #work .work-index, #work .work-tags, #work .work-link { display: none !important; }
+      #work .work-index, #work .work-tags, #work .work-link { display: none !important; }
       #contact .contact-cards { grid-template-columns: none; gap: 5mm; }
       #contact .contact-card { padding: 0; gap: 1mm; }
 
@@ -2025,17 +2030,14 @@
     <!-- ================= HERO ================= -->
     <header id="hero" class="hero wrap">
       <div class="hero-top">
-        <div class="hero-status-pill"><i></i> آماده برای همکاری در حوزه بک‌اند و هوش مصنوعی</div>
+        <div class="hero-status-pill"><i></i> توسعه‌دهندهٔ خودآموختهٔ نرم‌افزار و هوش مصنوعی</div>
         <div class="hero-loc mono">TEHRAN, IRAN · UTC+3:30</div>
       </div>
 
       <div class="hero-grid">
         <div>
-          <h1 id="heroHeading">مدل‌های هوش مصنوعی را به سرویس‌هایی <span class="hl">پایدار و قابل‌اعتماد</span> تبدیل
-            می‌کنم</h1>
-          <p class="lede">توسعه‌دهندهٔ فول‌استک با تمرکز بر بک‌اند و هوش مصنوعی. از طراحی معماری و پیاده‌سازی مدل‌های
-            یادگیری عمیق تا توسعهٔ APIهای مقیاس‌پذیر و آمادهٔ بهره‌برداری، کل چرخهٔ تحویل یک محصول هوشمند را پوشش
-            می‌دهم.</p>
+          <h1 id="heroHeading">توسعه‌دهندهٔ خودآموختهٔ نرم‌افزار و <span class="hl">هوش مصنوعی</span></h1>
+          <p class="lede">با یادگیری مستقل، سامانه‌های وب و ابزارهای هوشمند را از ایده تا پیاده‌سازی و استقرار می‌سازم؛ با تمرکز بر Python، بک‌اند و یکپارچه‌سازی مدل‌های AI.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#work">مشاهده نمونه‌کارها</a>
             <a class="btn btn-ghost" href="https://github.com/yhyaa79" target="_blank" rel="noopener">گیت‌هاب</a>
@@ -2111,18 +2113,8 @@
         <div class="readme-body">
           <div class="readme-gutter mono">01<br>02<br>03<br>04<br>05<br>06<br>07<br>08<br>09<br>10<br>11</div>
           <div class="readme-text">
-            <p>فعالیت حرفه‌ای من از سال <strong>۱۴۰۲</strong> با مطالعهٔ نظری و منظم یادگیری عمیق آغاز شد و به‌تدریج به
-              توسعهٔ عملی نرم‌افزار و هوش مصنوعی گسترش یافت. در این مسیر، <strong>بینایی کامپیوتر، پردازش زبان طبیعی،
-                پردازش گفتار و توسعهٔ بک‌اند</strong> را در قالب پروژه‌های عملی فرا گرفته‌ام و همواره بر ارائهٔ
-              راه‌حل‌های
-              کاربردی تمرکز داشته‌ام.</p>
-            <p>بخش عمدهٔ پروژه‌های من حاصل تلفیق دو توانمندی اصلی است: <strong>درک عمیق از مدل‌های هوش مصنوعی</strong>
-              و <strong>توانایی تبدیل آن‌ها به سرویس‌های قابل‌اتکا و مقیاس‌پذیر</strong>. از سامانهٔ تشخیص حرکات دست در
-              ویدیو تا موتور پیشنهاد کتاب، پلتفرم یکپارچه‌سازی چندرسانه‌ای و سامانهٔ ساخت فروشگاه برای صفحات اینستاگرام،
-              همواره هدف، ایجاد پل میان پژوهش و بهره‌برداری واقعی بوده است.</p>
-            <p>هدف حرفه‌ای من رسیدن به جایگاه <strong>Full-Stack AI Engineer</strong> است؛ مهندسی که هم مدل را به‌درستی
-              درک می‌کند و هم می‌تواند آن را در محیط واقعی و تحت بار ترافیکی بالا پایدار نگه دارد. به همین دلیل، تمامی
-              لایه‌های یک سامانه، از داده و دیتابیس تا آموزش، ارزیابی و استقرار، را با دقت پیگیری می‌کنم.</p>
+            <p>توسعه‌دهندهٔ خودآموخته‌ام و از سال ۱۴۰۲ با یادگیری مستقل، تجربه‌ام را از راه ساخت پروژه‌های واقعی در نرم‌افزار و هوش مصنوعی گسترش داده‌ام. روی Python، توسعهٔ وب، پایگاه‌داده و اتصال سرویس‌های AI کار می‌کنم.</p>
+            <p>در پروژه‌ها، از طراحی و پیاده‌سازی تا استقرار و رفع اشکال را خودم پیش می‌برم؛ از پلتفرم‌های وب و بازارگاه تا ابزارهای پردازش گفتار و دستیارهای هوشمند.</p>
           </div>
         </div>
       </div>
