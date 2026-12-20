@@ -1950,6 +1950,32 @@
       .contact-card .go {
         display: none;
       }
+
+      body > * { display: none !important; }
+      body > main.main { display: block !important; margin: 0 !important; }
+      main.main > * { display: none !important; }
+      main.main > #resumePrint { display: block !important; }
+      #resumePrint, #resumePrint * { font-family: 'Vazirmatn', sans-serif !important; }
+      #resumePrint {
+        position: fixed; inset: 0; width: 100%; height: 279mm; overflow: hidden;
+        box-sizing: border-box; direction: rtl; color: #17212b; font-size: 9.2pt; line-height: 1.38;
+      }
+      #resumePrint .resume-head { border-bottom: 2px solid #b9480f; padding: 0 0 4mm; margin-bottom: 4mm; }
+      #resumePrint h1 { font-size: 23pt; margin: 0 0 1mm; color: #13202b; }
+      #resumePrint .resume-role { color: #b9480f; font-size: 11pt; font-weight: 700; }
+      #resumePrint .resume-contact { margin-top: 2mm; font-size: 8pt; direction: ltr; text-align: right; }
+      #resumePrint h2 { font-size: 11pt; margin: 0 0 1.5mm; color: #b9480f; border-bottom: .3mm solid #ddd; padding-bottom: 1mm; }
+      #resumePrint section { padding: 0; margin: 0 0 3mm !important; }
+      #resumePrint p { margin: 0; }
+      #resumePrint .resume-columns { display: grid; grid-template-columns: 1.15fr .85fr; gap: 7mm; }
+      #resumePrint .resume-job { margin-bottom: 2mm; }
+      #resumePrint .resume-job strong { display: block; font-size: 9pt; }
+      #resumePrint .resume-job span { color: #5e6872; font-size: 8pt; }
+      #resumePrint .resume-projects { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 5mm; }
+      #resumePrint .resume-projects p { padding-right: 3mm; position: relative; font-size: 8.3pt; }
+      #resumePrint .resume-projects p::before { content: '•'; position: absolute; right: 0; color: #b9480f; }
+      #resumePrint .resume-skills { line-height: 1.8; }
+      #resumePrint .resume-education { margin-top: 3mm; padding: 2mm 3mm; background: #f5f5f2; }
     }
   </style>
 </head>
@@ -2036,8 +2062,8 @@
 
       <div class="hero-grid">
         <div>
-          <h1 id="heroHeading">توسعه‌دهندهٔ خودآموختهٔ نرم‌افزار و <span class="hl">هوش مصنوعی</span></h1>
-          <p class="lede">با یادگیری مستقل، سامانه‌های وب و ابزارهای هوشمند را از ایده تا پیاده‌سازی و استقرار می‌سازم؛ با تمرکز بر Python، بک‌اند و یکپارچه‌سازی مدل‌های AI.</p>
+          <h1 id="heroHeading">مدل‌های هوش مصنوعی را به سرویس‌هایی <span class="hl">پایدار و قابل‌اعتماد</span> تبدیل می‌کنم</h1>
+          <p class="lede">توسعه‌دهندهٔ خودآموخته با تمرکز بر بک‌اند و هوش مصنوعی. از طراحی معماری و پیاده‌سازی مدل‌های یادگیری عمیق تا توسعهٔ APIهای مقیاس‌پذیر و آمادهٔ بهره‌برداری، کل چرخهٔ تحویل یک محصول هوشمند را پوشش می‌دهم.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#work">مشاهده نمونه‌کارها</a>
             <a class="btn btn-ghost" href="https://github.com/yhyaa79" target="_blank" rel="noopener">گیت‌هاب</a>
@@ -2113,8 +2139,9 @@
         <div class="readme-body">
           <div class="readme-gutter mono">01<br>02<br>03<br>04<br>05<br>06<br>07<br>08<br>09<br>10<br>11</div>
           <div class="readme-text">
-            <p>توسعه‌دهندهٔ خودآموخته‌ام و از سال ۱۴۰۲ با یادگیری مستقل، تجربه‌ام را از راه ساخت پروژه‌های واقعی در نرم‌افزار و هوش مصنوعی گسترش داده‌ام. روی Python، توسعهٔ وب، پایگاه‌داده و اتصال سرویس‌های AI کار می‌کنم.</p>
-            <p>در پروژه‌ها، از طراحی و پیاده‌سازی تا استقرار و رفع اشکال را خودم پیش می‌برم؛ از پلتفرم‌های وب و بازارگاه تا ابزارهای پردازش گفتار و دستیارهای هوشمند.</p>
+            <p>فعالیت حرفه‌ای من از سال <strong>۱۴۰۲</strong> با مطالعهٔ نظری و منظم یادگیری عمیق آغاز شد و به‌تدریج به توسعهٔ عملی نرم‌افزار و هوش مصنوعی گسترش یافت. در این مسیر، <strong>بینایی کامپیوتر، پردازش زبان طبیعی، پردازش گفتار و توسعهٔ بک‌اند</strong> را به‌صورت خودآموز و در قالب پروژه‌های عملی فرا گرفته‌ام.</p>
+            <p>بخش عمدهٔ پروژه‌های من حاصل تلفیق دو توانمندی اصلی است: <strong>درک مدل‌های هوش مصنوعی</strong> و <strong>توانایی تبدیل آن‌ها به سرویس‌های قابل‌اتکا</strong>. هدفم ایجاد پل میان پژوهش و بهره‌برداری واقعی بوده است.</p>
+            <p>یادگیری برنامه‌نویسی و هوش مصنوعی را مستقل دنبال کرده‌ام و مدرک دانشگاهی کامپیوتر ندارم. آخرین مدرک تحصیلی‌ام <strong>کاردانی برق</strong> است.</p>
           </div>
         </div>
       </div>
@@ -2310,7 +2337,7 @@
               <p>پلتفرمی که خدمات پردازش متن، صوت، تصویر و ویدیو را با اتصال به مدل‌های OpenAI، Anthropic و ElevenLabs
                 در یک بستر واحد ارائه می‌دهد. این سامانه شامل محاسبهٔ هزینه بر اساس مصرف توکن، مدیریت کاربران و
                 گزارش‌گیری پیشرفته است.</p>
-                <div class="work-tags"><span>Flask</span><span>OpenRouter API</span><span>MongoDB</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                <div class="work-tags"><span>OpenAI</span><span>Anthropic</span><span>ElevenLabs</span><span>MongoDB</span></div>
               <a class="work-link" href="https://loovi.ai" target="_blank" rel="noopener">loovi.ai ↗</a>
             </div>
           </div>
@@ -2329,7 +2356,7 @@
                 یکپارچه‌سازی با مدل‌های هوش مصنوعی سفارشی، مدیریت پنل‌های سرویس، استقرار روی سرور لینوکسی و اتصال دو
                 دامنهٔ مستقل بود. همکاری نزدیک با متخصص هوش مصنوعی و هدایت یک توسعه‌دهنده از دیگر مسئولیت‌های این پروژه
                 بوده است.</p>
-              <div class="work-tags"><span>Django</span><span>Python</span><span>SQL</span><span>OpenAI API</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Messaging</span></div>
+              <div class="work-tags"><span>Django</span><span>AI Integration</span><span>DevOps</span></div>
               <a class="work-link" href="https://ariuos.ir/" target="_blank" rel="noopener">ariuos.ir ↗</a>
             </div>
           </div>
@@ -2354,7 +2381,7 @@
                 انجام می‌دهد. وجوه پرداختی پس از کسر سهم سامانه، به حساب فروشنده منتقل می‌شود. امکانات اصلی شامل
                 اکسپلورر
                 محصولات، داشبورد جداگانهٔ خریدار و فروشنده و سامانهٔ پیگیری سفارش است.</p>
-              <div class="work-tags"><span>Django</span><span>Python</span><span>SQLite</span><span>AI Data Extraction</span><span>Instagram</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+              <div class="work-tags"><span>Instagram</span><span>E-commerce</span><span>Payment Routing</span><span>Order Tracking</span></div>
             </div>
           </div>
         </div>
@@ -2370,7 +2397,7 @@
             <p>پیشنهاد کتاب بر پایهٔ پردازش زبان طبیعی با پایگاه‌داده‌ای جامع از کتاب‌های پرطرفدار و مهندسی پرامپت
               پیشرفته
               برای شخصی‌سازی نتایج. مناسب برای وب‌سایت‌های فروش کتاب و کتابخانه‌های دیجیتال.</p>
-            <div class="work-tags"><span>Python</span><span>Flask</span><span>OpenRouter API</span><span>Book Dataset</span><span>PDF Conversion</span><span>NLP</span></div>
+            <div class="work-tags"><span>NLP</span><span>Prompt Engineering</span></div>
           </div>
         </div>
 
@@ -2384,7 +2411,7 @@
             <p>استخراج زیرنویس دقیق از زبان‌ها و لهجه‌های مختلف با مدل Whisper و ترجمهٔ فوری به بیش از ۱۰۰ زبان، همراه
               با
               ویرایشگر زمان‌بندی و استایل. مناسب برای تولیدکنندگان محتوا و پلتفرم‌های آموزشی.</p>
-            <div class="work-tags"><span>Python</span><span>Whisper</span><span>Speech-to-Text</span><span>Audio Processing</span><span>Subtitle Timing</span></div>
+            <div class="work-tags"><span>Whisper</span><span>STT</span></div>
           </div>
         </div>
 
@@ -2397,7 +2424,7 @@
             <h3>AI Talk | گفتار به گفتار در زمان واقعی</h3>
             <p>مکالمهٔ طبیعی و کم‌تأخیر میان زبان‌های مختلف با ترکیب Streaming در مسیر STT → LLM → TTS. کاربرد در
               مشاوره‌های آنلاین و مترجم‌های هوشمند.</p>
-            <div class="work-tags"><span>Flask</span><span>OpenRouter API</span><span>MongoDB</span><span>STT</span><span>LLM</span><span>TTS</span></div>
+            <div class="work-tags"><span>Streaming</span><span>LLM</span><span>TTS</span></div>
           </div>
         </div>
 
@@ -2410,7 +2437,7 @@
             <h3>Coin Tracker | پایش و پیش‌بینی قیمت ارزهای دیجیتال</h3>
             <p>نمایش لحظه‌ای بازار با داده‌های CoinGecko، Binance و Coinglass، به همراه مدل پیش‌بینی مبتنی بر LSTM و
               Transformer برای قیمت بیت‌کوین. ابزاری برای معامله‌گران و تحلیل‌گران بازار.</p>
-            <div class="work-tags"><span>Flask</span><span>Python</span><span>MongoDB</span><span>CoinGecko API</span><span>Binance API</span><span>LSTM</span><span>Transformer</span></div>
+            <div class="work-tags"><span>LSTM</span><span>MySQL</span></div>
           </div>
         </div>
 
@@ -2423,7 +2450,7 @@
             <h3>AI Web Design | تولید وب‌سایت با هوش مصنوعی</h3>
             <p>تولید کد HTML، CSS و JavaScript از روی توصیف متنی، با پیش‌نمایش لحظه‌ای و امکان اصلاح از طریق گفت‌وگو.
               کاهش چشمگیر زمان طراحی رابط کاربری.</p>
-            <div class="work-tags"><span>Flask</span><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>AI Code Generation</span></div>
+            <div class="work-tags"><span>Code Generation</span><span>LLM</span></div>
           </div>
         </div>
 
@@ -2437,7 +2464,7 @@
             <p>وب‌سایتی جامع برای معرفی و عرضهٔ استارتاپ‌ها، پلتفرم‌ها و محصولات دیجیتال. طراحی پایگاه‌داده، توسعه با
               Django، پیکربندی سرور و اتصال دامنه بر عهدهٔ من بوده است. قابلیت‌های اصلی شامل ثبت آگهی، جستجوی پیشرفته و
               سامانهٔ پیام‌رسانی داخلی است.</p>
-            <div class="work-tags"><span>Django</span><span>Python</span><span>PostgreSQL</span><span>Bootstrap</span><span>Messaging</span></div>
+            <div class="work-tags"><span>Django</span><span>PostgreSQL</span><span>Bootstrap</span></div>
           </div>
         </div>
 
@@ -2452,19 +2479,7 @@
               کنند و خریداران، پیشنهادها را بررسی و معامله را انجام دهند. این پروژه به‌صورت کامل و از ابتدا تا انتها در
               قالب فول‌استک توسعه داده شده است؛ شامل طراحی معماری، پیاده‌سازی بک‌اند و رابط کاربری، مدیریت آگهی‌ها و
               مسیر کامل ثبت، جستجو و فروش.</p>
-            <div class="work-tags"><span>Flask</span><span>Python</span><span>MySQL</span><span>Full-Stack</span><span>Marketplace</span></div>
-          </div>
-        </div>
-
-        <div class="work-card bracket">
-          <div class="work-thumb project-image-pending" aria-label="تصویر پروژه به‌زودی اضافه می‌شود">
-            <div class="scanline"></div>
-          </div>
-          <div class="work-body">
-            <div class="work-index mono">CASE.11</div>
-            <h3>دستیار هوشمند مدیریت سیستم</h3>
-            <p>اپلیکیشن ایجنت هوشمند با دسترسی به سیستم و توانایی اجرای مستقل وظایف، با تجربه‌ای مشابه دستیارهای کدنویسی و اپ‌های عامل‌محور.</p>
-            <div class="work-tags"><span>Flask</span><span>Python</span><span>AI Agent</span><span>System Automation</span><span>Desktop App</span></div>
+            <div class="work-tags"><span>Full-Stack</span><span>Marketplace</span><span>Listings</span></div>
           </div>
         </div>
 
@@ -2564,6 +2579,41 @@
       <span>© <span id="year"></span> یحیی اسلامی | توسعهٔ بک‌اند، هوش مصنوعی و سامانه‌های میان آن‌ها</span>
       <a class="back-top no-print" href="#hero">↑ بازگشت به بالا</a>
     </footer>
+
+    <article id="resumePrint" aria-label="رزومهٔ یک‌صفحه‌ای">
+      <header class="resume-head">
+        <h1>یحیی اسلامی</h1>
+        <div class="resume-role">توسعه‌دهندهٔ خودآموختهٔ نرم‌افزار و هوش مصنوعی</div>
+        <p class="resume-contact">yahyaeslami79@gmail.com &nbsp; · &nbsp; github.com/yhyaa79 &nbsp; · &nbsp; @yhyaa79</p>
+      </header>
+      <section>
+        <h2>خلاصهٔ حرفه‌ای</h2>
+        <p>توسعه‌دهندهٔ خودآموخته با تجربهٔ ساخت و استقرار پروژه‌های وب و هوش مصنوعی از سال ۱۴۰۲. مسلط به Python و توسعهٔ بک‌اند؛ تجربه‌مند در یکپارچه‌سازی APIهای هوش مصنوعی، طراحی پایگاه‌داده و ساخت محصول فول‌استک.</p>
+      </section>
+      <div class="resume-columns">
+        <section>
+          <h2>سوابق منتخب</h2>
+          <div class="resume-job"><strong>توسعه‌دهندهٔ ارشد فول‌استک | Ariuos</strong><span>۱۴۰۵ · Django، یکپارچه‌سازی AI و استقرار لینوکسی</span></div>
+          <div class="resume-job"><strong>توسعه‌دهندهٔ اصلی | فروشگاه‌ساز اینستاگرام</strong><span>۱۴۰۵ · Django، SQLite و استخراج هوشمند اطلاعات پیج</span></div>
+          <div class="resume-job"><strong>توسعه‌دهندهٔ بک‌اند | loovi.ai</strong><span>۱۴۰۴ · Flask، OpenRouter، MongoDB و صورتحساب مصرف</span></div>
+          <div class="resume-job"><strong>پروژه‌های مستقل هوش مصنوعی و وب</strong><span>۱۴۰۳–۱۴۰۵ · تشخیص زبان اشاره، پیشنهاد کتاب و ابزارهای چندرسانه‌ای</span></div>
+          <div class="resume-job"><strong>سازندهٔ دستیار هوشمند سیستم</strong><span>اپلیکیشن ایجنت برای اجرای وظایف با دسترسی سیستمی</span></div>
+        </section>
+        <section>
+          <h2>مهارت‌های فنی</h2>
+          <p class="resume-skills">Python · Flask · Django · REST API<br>JavaScript · HTML · CSS<br>MongoDB · MySQL · SQLite · SQL<br>OpenRouter · OpenAI API · Whisper<br>Docker · Linux · Nginx · Git<br>یادگیری ماشین · پردازش گفتار · AI Agent</p>
+          <div class="resume-education"><h2>تحصیلات</h2><p>کاردانی برق<br>یادگیری برنامه‌نویسی و هوش مصنوعی به‌صورت خودآموز</p></div>
+        </section>
+      </div>
+      <section>
+        <h2>پروژه‌های منتخب</h2>
+        <div class="resume-projects">
+          <p>بازارگاه پلتفرم‌های آنلاین · Flask، MySQL</p><p>AI Talk · Flask، OpenRouter، MongoDB</p>
+          <p>SubifyAI · Whisper و تولید زیرنویس</p><p>Coin Tracker · Flask، MongoDB و مدل‌های پیش‌بینی</p>
+          <p>BookWeb · پیشنهاد کتاب و تبدیل PDF</p><p>AI Web Design · تولید رابط وب با هوش مصنوعی</p>
+        </div>
+      </section>
+    </article>
   </main>
 
   <script>
